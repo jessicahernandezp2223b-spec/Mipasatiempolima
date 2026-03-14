@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Pasatiempo: Gerardo Ortiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Oswald:wght@300;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --oro:      #C9922A;
+      --oro-claro:#F0C060;
+      --cafe:     #1A0F00;
+      --cafe-med: #2C1A08;
+      --cafe-clr: #3D2410;
+      --crema:    #F5ECD7;
+      --rojo:     #8B1A1A;
+      --blanco:   #FFF8EE;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cafe);
+      color: var(--crema);
+      font-family: 'Crimson Text', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 999; opacity: .4;
+    }
+
+    /* ════════ HEADER ════════ */
+    header {
+      position: relative;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 4rem 2rem;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, #4A2800 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, #6B1500 0%, transparent 60%),
+        var(--cafe);
+      overflow: hidden;
+    }
+
+    /* patrón diagonal decorativo */
+    header::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg, transparent, transparent 40px,
+        rgba(201,146,42,.03) 40px, rgba(201,146,42,.03) 41px
+      );
+    }
+
+    /* nota musical gigante de fondo */
+    header::after {
+      content: '♪';
+      position: absolute;
+      font-size: 35vw; color: rgba(201,146,42,.04);
+      right: -5vw; bottom: -10vw;
+      font-family: serif; pointer-events: none; line-height: 1;
+    }
+
+    header > * { position: relative; z-index: 1; }
+
+    .header-ornament {
+      font-size: .9rem; letter-spacing: .6em; text-transform: uppercase;
+      color: var(--oro); font-family: 'Oswald', sans-serif;
+      font-weight: 300; margin-bottom: 1.5rem;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 10vw, 7.5rem); font-weight: 900; line-height: .95;
+      color: var(--blanco); text-shadow: 0 0 80px rgba(201,146,42,.4);
+      margin-bottom: 1rem;
+    }
+
+    header h1 span { color: var(--oro-claro); display: block; }
+
+    .header-sub {
+      font-family: 'Oswald', sans-serif; font-size: clamp(.9rem, 2.5vw, 1.3rem);
+      font-weight: 300; letter-spacing: .3em; color: var(--oro);
+      text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+
+    .header-intro {
+      max-width: 550px; font-size: clamp(1rem, 2vw, 1.15rem);
+      color: #DDD0B8; font-style: italic; margin-top: .5rem;
+    }
+
+    .divider {
+      width: 120px; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--oro), transparent);
+      margin: 1.5rem auto;
+    }
+
+    /* ════════ MAIN ════════ */
+    main { max-width: 1050px; margin: 0 auto; padding: 6rem 2rem; }
+
+    .section-label {
+      font-family: 'Oswald', sans-serif; font-size: .8rem; letter-spacing: .5em;
+      text-transform: uppercase; color: var(--oro); margin-bottom: .75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem); font-weight: 700;
+      color: var(--blanco); margin-bottom: 1.5rem; line-height: 1.1;
+    }
+
+    .section-title em { color: var(--oro-claro); font-style: italic; }
+
+    /* ── BIO ── */
+    .bio-section {
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 5rem;
+      align-items: start; margin-bottom: 8rem;
+    }
+
+    @media (max-width: 700px) { .bio-section { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+    .bio-text p { font-size: 1.15rem; color: #DDD0B8; margin-bottom: 1.2rem; }
+    .bio-text strong { color: var(--oro-claro); }
+    .bio-text em { color: #F5C88A; }
+
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .stat-card {
+      background: var(--cafe-med); border: 1px solid rgba(201,146,42,.25);
+      padding: 1.4rem 1rem; text-align: center;
+    }
+
+    .stat-card .num {
+      font-family: 'Playfair Display', serif; font-size: 2.2rem;
+      font-weight: 900; color: var(--oro-claro); line-height: 1;
+    }
+
+    .stat-card .lbl {
+      font-family: 'Oswald', sans-serif; font-size: .72rem; letter-spacing: .2em;
+      text-transform: uppercase; color: #A8967A; margin-top: .3rem;
+    }
+
+    /* ── CANCIONES (lista visual en lugar de galería) ── */
+    .canciones-section { margin-bottom: 8rem; }
+
+    .canciones-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 1.2rem; margin-top: 2.5rem;
+    }
+
+    .cancion-card {
+      background: var(--cafe-med);
+      border: 1px solid rgba(201,146,42,.2);
+      border-left: 4px solid var(--oro);
+      padding: 1.5rem 1.2rem;
+      transition: background .2s, transform .2s;
+    }
+
+    .cancion-card:hover {
+      background: rgba(201,146,42,.08);
+      transform: translateY(-3px);
+    }
+
+    .cancion-card .c-num {
+      font-family: 'Playfair Display', serif; font-size: 2.5rem;
+      font-weight: 900; color: rgba(201,146,42,.3); line-height: 1;
+      margin-bottom: .3rem;
+    }
+
+    .cancion-card .c-titulo {
+      font-family: 'Oswald', sans-serif; font-size: 1.05rem;
+      font-weight: 500; color: var(--blanco); letter-spacing: .05em;
+      margin-bottom: .3rem;
+    }
+
+    .cancion-card .c-dato {
+      font-family: 'Oswald', sans-serif; font-size: .75rem;
+      letter-spacing: .1em; text-transform: uppercase; color: #8A7A60;
+    }
+
+    /* ── TABLA ── */
+    .table-section { margin-bottom: 8rem; }
+
+    table { width: 100%; border-collapse: collapse; font-family: 'Oswald', sans-serif; margin-top: 2.5rem; }
+
+    thead tr { background: linear-gradient(90deg, var(--rojo), #5C1010); }
+
+    th {
+      padding: .9rem 1.2rem; text-align: left; font-size: .78rem;
+      letter-spacing: .15em; text-transform: uppercase; color: var(--oro-claro); font-weight: 500;
+    }
+
+    tbody tr { border-bottom: 1px solid rgba(201,146,42,.15); transition: background .2s; }
+    tbody tr:hover { background: rgba(201,146,42,.07); }
+    tbody tr:nth-child(odd) { background: rgba(255,255,255,.02); }
+    tbody tr:nth-child(odd):hover { background: rgba(201,146,42,.07); }
+
+    td { padding: .85rem 1.2rem; color: #DDD0B8; font-size: .92rem; font-weight: 300; vertical-align: middle; }
+    td:first-child { color: var(--oro); font-size: 1.4rem; font-weight: 700; width: 55px; }
+    td:nth-child(2) { color: var(--blanco); font-weight: 500; font-size: 1rem; }
+
+    .tag {
+      display: inline-block; padding: .2rem .65rem;
+      background: rgba(139,26,26,.4); border: 1px solid rgba(139,26,26,.6);
+      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: #FF9090;
+    }
+
+    /* ── VIDEO ── */
+    .video-section { margin-bottom: 8rem; }
+
+    .video-context { font-size: 1.1rem; color: #C4B49A; max-width: 680px; margin-bottom: 2.5rem; }
+
+    .video-wrap {
+      position: relative; width: 100%; padding-bottom: 56.25%;
+      background: #000; border: 2px solid rgba(201,146,42,.3);
+      box-shadow: 0 0 60px rgba(201,146,42,.1);
+    }
+
+    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    /* ── SALUDO ── */
+    .saludo-section {
+      margin-bottom: 8rem; text-align: center;
+      background: var(--cafe-med); border: 1px solid rgba(201,146,42,.25);
+      padding: 4.5rem 2rem; position: relative; overflow: hidden;
+    }
+
+    .saludo-section::before {
+      content: '🎵';
+      position: absolute; font-size: 16rem;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      opacity: .04; pointer-events: none;
+    }
+
+    .saludo-section > * { position: relative; z-index: 1; }
+
+    .saludo-section p {
+      color: #C4B49A; font-size: 1.1rem;
+      max-width: 520px; margin: 0 auto 2.5rem;
+    }
+
+    .btn-saludo {
+      display: inline-flex; align-items: center; gap: .75rem;
+      background: linear-gradient(135deg, var(--rojo), #6B1010);
+      color: var(--blanco); text-decoration: none;
+      font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 500;
+      letter-spacing: .2em; text-transform: uppercase;
+      padding: 1.1rem 2.5rem; border: 1px solid rgba(201,146,42,.4);
+      transition: all .25s;
+    }
+
+    .btn-saludo:hover {
+      background: linear-gradient(135deg, #A02020, #8B1A1A);
+      box-shadow: 0 0 30px rgba(139,26,26,.6); transform: translateY(-2px);
+    }
+
+    /* ════════ FOOTER ════════ */
+    footer {
+      background: var(--cafe-clr);
+      border-top: 1px solid rgba(201,146,42,.2);
+      text-align: center; padding: 3rem 2rem;
+    }
+
+    footer .footer-name {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem;
+      color: var(--oro-claro); margin-bottom: .5rem;
+    }
+
+    footer p {
+      font-family: 'Oswald', sans-serif; font-size: .78rem;
+      letter-spacing: .2em; text-transform: uppercase; color: #9A8A6A;
+    }
+
+    .footer-divider { width: 60px; height: 1px; background: var(--oro); margin: 1rem auto; opacity: .5; }
+
+    /* reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <p class="header-ornament">✦ Mi Pasatiempo Favorito ✦</p>
+  <h1>Gerardo<span>Ortiz</span></h1>
+  <p class="header-sub">El artista que me hace vibrar · Regional Mexicano</p>
+  <div class="divider"></div>
+  <p class="header-intro">
+    Bienvenido a mi página. Aquí te cuento por qué Gerardo Ortiz
+    es mi artista favorito y lo que más me gusta de su música.
+  </p>
+</header>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<main>
+
+  <!-- POR QUÉ ME GUSTA -->
+  <section class="bio-section reveal">
+    <div class="bio-text">
+      <p class="section-label">¿Por qué es mi favorito?</p>
+      <h2 class="section-title">El artista que<br><em>más me llega</em></h2>
+      <p>
+        Desde que escuché <em>Amor Confuso</em> por primera vez, supe que
+        Gerardo Ortiz era diferente. Su manera de cantar, con esa voz tan
+        característica y sus letras directas, me enganchó de inmediato.
+        No importa si estoy feliz o triste, siempre hay una canción suya
+        que encaja perfecto con lo que estoy sintiendo.
+      </p>
+      <p>
+        Nació el <strong>27 de febrero de 1989</strong> en Los Mochis, Sinaloa,
+        y desde chamaco demostró que tenía un talento enorme. Lo que más admiro
+        de él es que nunca dejó de ser auténtico, siempre fiel a sus raíces
+        y a la música regional mexicana.
+      </p>
+      <p>
+        En mi familia también lo escuchan, así que su música me recuerda
+        a reuniones, carnes asadas y momentos padre que no se olvidan.
+        ¡Por eso es mi pasatiempo favorito! 🎶
+      </p>
+    </div>
+    <div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="num">3.5B+</div><div class="lbl">Vistas YouTube</div></div>
+        <div class="stat-card"><div class="num">2009</div><div class="lbl">Debut</div></div>
+        <div class="stat-card"><div class="num">15+</div><div class="lbl">Álbumes</div></div>
+        <div class="stat-card"><div class="num">#1</div><div class="lbl">Mi Favorito</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CANCIONES FAVORITAS (tarjetas) -->
+  <section class="canciones-section reveal">
+    <p class="section-label">Lo que más me gusta</p>
+    <h2 class="section-title">Sus <em>mejores canciones</em></h2>
+    <p style="color:#C4B49A; margin-bottom:.5rem; font-size:1.1rem;">
+      Estas son las canciones que más escucho. Cuando empiezan a sonar,
+      automáticamente subo el volumen. 🔊
+    </p>
+    <div class="canciones-grid">
+      <div class="cancion-card">
+        <div class="c-num">01</div>
+        <div class="c-titulo">Dámaso</div>
+        <div class="c-dato">2013 · 347 Millones de vistas</div>
+      </div>
+      <div class="cancion-card">
+        <div class="c-num">02</div>
+        <div class="c-titulo">Para Qué Lastimarme</div>
+        <div class="c-dato">2017 · 286 Millones de vistas</div>
+      </div>
+      <div class="cancion-card">
+        <div class="c-num">03</div>
+        <div class="c-titulo">Perdóname</div>
+        <div class="c-dato">2015 · 239 Millones de vistas</div>
+      </div>
+      <div class="cancion-card">
+        <div class="c-num">04</div>
+        <div class="c-titulo">Amor Confuso</div>
+        <div class="c-dato">2012 · 178 Millones de vistas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLA -->
+  <section class="table-section reveal">
+    <p class="section-label">Mis favoritas</p>
+    <h2 class="section-title">Top 5 canciones <em>que más escucho</em></h2>
+    <p style="color:#C4B49A; margin-bottom:.5rem; font-size:1.05rem;">
+      Esta lista la hice yo mismo según las que más me gustan y las que más
+      reproducciones tienen. ¡La primera no tiene competencia!
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Canción</th>
+          <th>Año</th>
+          <th>Vistas en YouTube</th>
+          <th>Género</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Dámaso</td>
+          <td>2013</td>
+          <td>347 Millones</td>
+          <td><span class="tag">Corrido</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Para Qué Lastimarme</td>
+          <td>2017</td>
+          <td>286 Millones</td>
+          <td><span class="tag">Banda</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Perdóname</td>
+          <td>2015</td>
+          <td>239 Millones</td>
+          <td><span class="tag">Banda</span></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Quién Se Anima</td>
+          <td>2014</td>
+          <td>208 Millones</td>
+          <td><span class="tag">Corrido</span></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Amor Confuso</td>
+          <td>2012</td>
+          <td>178 Millones</td>
+          <td><span class="tag">Norteño</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- VIDEO INCRUSTADO -->
+  <section class="video-section reveal">
+    <p class="section-label">Video que más me gusta</p>
+    <h2 class="section-title"><em>Dámaso</em> — Mi canción favorita</h2>
+    <p class="video-context">
+      Esta es la canción que le pongo a todo mundo cuando me preguntan
+      quién es Gerardo Ortiz. Con más de 347 millones de vistas, es una de
+      las canciones de corrido más escuchadas de toda la plataforma. 🎵
+    </p>
+    <div class="video-wrap">
+      <iframe
+        src="https://www.youtube.com/embed/E0CcSVHQSDU"
+        title="Gerardo Ortiz – Dámaso (Official Video)"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <!-- SALUDO PERSONAL -->
+  <section class="saludo-section reveal">
+    <p class="section-label">Mensaje de los creadores</p>
+    <h2 class="section-title" style="margin-bottom:1.2rem;">¡Gracias por <em>venir!</em></h2>
+    <p>
+      Nos da mucho gusto que hayas visitado nuestra página.
+      Esperamos que te haya gustado tanto como a nosotros nos gusta
+      la música de Gerardo Ortiz. Dale clic para ver nuestro saludo. 👋🎶
+    </p>
+    <a
+      class="btn-saludo"
+      href="https://youtube.com/shorts/urpFC13Zi-s?si=0w-pTyiF6RD0OS-k"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>▶</span> Ver Saludo
+    </a>
+  </section>
+
+</main>
+
+
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
